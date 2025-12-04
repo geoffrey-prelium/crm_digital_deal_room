@@ -15,4 +15,20 @@ class DealRoomController(http.Controller):
         return request.render('crm_digital_deal_room.deal_room_page', {
             'lead': lead,
             'quotation': lead._get_deal_room_quotation(),
+            'message_sent': kwargs.get('message_sent'),
         })
+
+    @http.route('/deal-room/counter-proposal', type='http', auth="public", methods=['POST'], website=True)
+    def deal_room_counter_proposal(self, lead_id, token, message, amount=None, **kwargs):
+        lead = request.env['crm.lead'].sudo().browse(int(lead_id))
+        if not lead.exists() or not lead.is_room_published or lead.room_access_token != token:
+            raise Forbidden()
+
+        msg_body = _("<b>Counter Proposal received from Deal Room</b><br/>")
+        if amount:
+            msg_body += _("Proposed Amount: %s<br/>") % amount
+        msg_body += _("Message: %s") % message
+
+        lead.message_post(body=msg_body, subtype_xmlid="mail.mt_note")
+
+        return request.redirect(f'/deal-room/{lead.id}?token={token}&message_sent=1')

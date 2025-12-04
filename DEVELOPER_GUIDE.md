@@ -16,18 +16,24 @@ Méthodes clés :
 - `_get_deal_room_quotation()` : Récupère le dernier devis pertinent (draft/sent) pour l'affichage frontend.
 
 ### Contrôleur (`DealRoomController`)
-- **Route** : `/deal-room/<model("crm.lead"):lead>`
-- **Auth** : `public`
-- **Sécurité** :
-  - Vérifie `lead.is_room_published`.
-  - Vérifie que le paramètre URL `token` correspond à `lead.room_access_token`.
-  - Renvoie 403/404 si invalide.
+- **Route** : `/deal-room/<model("crm.lead"):lead>` (GET)
+  - Affiche la page principale.
+- **Route** : `/deal-room/counter-proposal` (POST)
+  - Traite la soumission du formulaire de contre-proposition.
+  - Poste un message (`mail.mt_note`) sur le lead avec le montant et le message du client.
+  - Redirige vers la page principale avec un paramètre `message_sent=1`.
+
+**Sécurité** :
+- Vérifie `lead.is_room_published`.
+- Vérifie que le paramètre URL/Form `token` correspond à `lead.room_access_token`.
+- Renvoie 403/404 si invalide.
 
 ### Vues & Templates
 - **Backend** : `crm_lead_views.xml` étend le formulaire CRM pour ajouter l'onglet et les boutons.
 - **Frontend** : `deal_room_templates.xml` définit la page `deal_room_page`.
   - Hérite de `website.layout`.
-  - Utilise Bootstrap 4/5 pour le layout responsive.
+  - Inclut une modale Bootstrap pour la contre-proposition.
+  - Affiche dynamiquement le bouton "Validate Offer" si un devis est présent.
 
 ## Extension et Personnalisation
 
