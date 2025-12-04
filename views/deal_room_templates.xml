@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="deal_room_page" name="Deal Room Page">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <!-- Hero Section -->
+                <section class="s_text_block pt64 pb64 bg-200">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12 text-center">
+                                <h1 class="display-4">Proposition pour <t t-esc="lead.partner_id.name if lead.partner_id else lead.contact_name or 'Client'"/></h1>
+                                <p class="lead text-muted">Préparée par <t t-esc="lead.user_id.name"/></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="container mt-5 mb-5">
+                    <div class="row">
+                        <!-- Main Content -->
+                        <div class="col-lg-8">
+                            <div class="card shadow-sm mb-4">
+                                <div class="card-body">
+                                    <h2 class="card-title h4 mb-4"><t t-esc="lead.name"/></h2>
+                                    <div class="o_deal_room_content" t-field="lead.room_content"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="col-lg-4">
+                            <!-- Key Info -->
+                            <div class="card shadow-sm mb-4">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="card-title mb-0">Summary</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3" t-if="quotation">
+                                        <strong>Offer Amount:</strong>
+                                        <h3 class="text-primary">
+                                            <t t-esc="quotation.amount_total" t-options='{"widget": "monetary", "display_currency": quotation.currency_id}'/>
+                                        </h3>
+                                    </div>
+                                    <div class="mb-3" t-elif="lead.expected_revenue">
+                                        <strong>Expected Revenue:</strong>
+                                        <h3 class="text-primary">
+                                            <t t-esc="lead.expected_revenue" t-options='{"widget": "monetary", "display_currency": lead.company_id.currency_id}'/>
+                                        </h3>
+                                    </div>
+                                    <div class="mb-3" t-if="quotation and quotation.validity_date">
+                                        <strong>Valid Until:</strong>
+                                        <span t-field="quotation.validity_date" t-options='{"widget": "date"}'/>
+                                    </div>
+                                    <div class="mb-3" t-elif="lead.date_deadline">
+                                        <strong>Valid Until:</strong>
+                                        <span t-field="lead.date_deadline" t-options='{"widget": "date"}'/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Info -->
+                            <div class="card shadow-sm mb-4">
+                                <div class="card-body text-center">
+                                    <div t-if="lead.user_id.image_1920" class="mb-3">
+                                        <img t-att-src="image_data_uri(lead.user_id.image_1920)" class="rounded-circle img-thumbnail" style="width: 100px; height: 100px; object-fit: cover;" alt="Salesperson"/>
+                                    </div>
+                                    <h5 class="card-title"><t t-esc="lead.user_id.name"/></h5>
+                                    <p class="text-muted mb-2"><t t-esc="lead.user_id.email"/></p>
+                                    <p class="text-muted mb-3"><t t-esc="lead.user_id.phone"/></p>
+                                    
+                                    <t t-if="quotation">
+                                        <a t-att-href="quotation.get_portal_url()" class="btn btn-success btn-lg w-100 mb-2">
+                                            Validate Offer
+                                        </a>
+                                        <small class="text-muted d-block">You will be redirected to the secure portal to sign and pay.</small>
+                                    </t>
+                                    <t t-else="">
+                                        <a t-att-href="'mailto:' + lead.user_id.email + '?subject=Re: ' + lead.name" class="btn btn-primary btn-lg w-100">
+                                            I am Interested
+                                        </a>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
