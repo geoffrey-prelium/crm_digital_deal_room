@@ -13,6 +13,7 @@
         'views/crm_lead_views.xml',
         'views/deal_room_templates.xml',
     ],
+    'demo': [],
     'installable': True,
     'application': False,
     'license': 'LGPL-3',
